@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人首页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Georgia", "Times New Roman", "Libre Baskerville", serif;
+    background: #f0eeea;
+    color: #1c1b18;
+    line-height: 1.8;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ===== Layout ===== */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 36px;
+  }
+
+  /* ===== Header / Nav ===== */
+  header {
+    padding: 48px 0 24px;
+    border-bottom: 1px solid #d9d5ce;
+  }
+  .logo {
+    font-size: 0.82rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #8a8178;
+  }
+
+  /* ===== Hero / Bio Section ===== */
+  .hero {
+    display: flex;
+    gap: 56px;
+    align-items: flex-start;
+    padding: 72px 0 60px;
+  }
+  .hero-avatar {
+    flex-shrink: 0;
+  }
+  .hero-avatar img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #d9d5ce;
+    filter: grayscale(30%);
+    transition: filter 0.5s, border-color 0.5s;
+  }
+  .hero-avatar img:hover {
+    filter: grayscale(0%);
+    border-color: #b0a89c;
+  }
+  .hero-text h1 {
+    font-size: 1.72rem;
+    font-weight: 600;
+    color: #141311;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+  .hero-text .subtitle {
+    font-size: 0.82rem;
+    color: #8a8178;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-text .bio {
+    font-size: 1rem;
+    color: #3d3832;
+    line-height: 1.9;
+    max-width: 560px;
+  }
+
+  /* ===== Sections ===== */
+  section {
+    padding: 52px 0;
+    border-top: 1px solid #ddd9d1;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8a8178;
+    margin-bottom: 32px;
+    font-weight: 600;
+  }
+  .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: #b0a89c;
+  }
+
+  /* ===== Project Cards ===== */
+  .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .project-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: #faf9f7;
+    border: 1px solid #e5e0d9;
+    border-radius: 6px;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card:hover {
+    border-color: #c7bdb0;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .project-card .name {
+    font-size: 1.02rem;
+    color: #141311;
+    font-weight: 600;
+  }
+  .project-card .url {
+    font-size: 0.78rem;
+    color: #969084;
+    flex-shrink: 0;
+    transition: color 0.25s;
+  }
+  .project-card:hover .url {
+    color: #5c554a;
+  }
+
+  /* ===== Paper List ===== */
+  .paper-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .paper-item {
+    padding: 18px 24px;
+    background: #faf9f7;
+    border-left: 3px solid #ddd9d1;
+    border-radius: 0 6px 6px 0;
+    transition: border-color 0.25s, background 0.25s;
+  }
+  .paper-item:hover {
+    border-left-color: #3a6b8c;
+    background: #f6f3ef;
+  }
+  .paper-item .paper-title {
+    font-size: 0.98rem;
+    color: #1c1b18;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .paper-item .paper-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .paper-item .paper-title a:hover {
+    color: #3a6b8c;
+  }
+  .paper-item .paper-meta {
+    font-size: 0.8rem;
+    color: #8a8178;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .paper-item .paper-venue {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #3a6b8c;
+    background: #eef3f7;
+    border: 1px solid #d4dde5;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .paper-item .paper-note {
+    color: #9e968a;
+    font-style: italic;
+  }
+
+  /* ===== Talk List ===== */
+  .talk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .talk-item {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 24px;
+    background: #faf9f7;
+    border: 1px solid #e5e0d9;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .talk-item:hover {
+    background: #fff;
+    border-color: #c7bdb0;
+  }
+  .talk-item .talk-index {
+    font-size: 0.72rem;
+    color: #b0a89c;
+    font-weight: 600;
+    flex-shrink: 0;
+    min-width: 22px;
+  }
+  .talk-item .talk-title {
+    font-size: 0.98rem;
+    color: #1c1b18;
+    flex: 1;
+  }
+  .talk-item .talk-platform {
+    font-size: 0.76rem;
+    color: #969084;
+    flex-shrink: 0;
+    transition: color 0.25s;
+  }
+  .talk-item:hover .talk-title {
+    color: #3a6b8c;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 52px 0;
+    text-align: center;
+    font-size: 0.76rem;
+    color: #b0a89c;
+    border-top: 1px solid #ddd9d1;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 680px) {
+    html { font-size: 16px; }
+    .container { padding: 0 24px; }
+    .hero {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+    }
+    .hero-avatar img {
+      width: 160px;
+      height: 160px;
+    }
+    .hero-text .bio {
+      max-width: 100%;
+    }
+    .project-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .paper-item .paper-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .talk-item {
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">~/home</div>
+  </header>
+
+  <!-- Section 1: Photo + Bio -->
+  <section style="border-top: none; padding-top: 0;">
+    <div class="hero">
+      <div class="hero-avatar">
+        <!-- 头像占位：北极狐照片 (CC BY-SA 3.0)，请替换 src 为你的个人照片 -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Terianniaq-Qaqortaq-arctic-fox.jpg"
+          alt="头像占位"
+          loading="lazy"
+        />
+      </div>
+      <div class="hero-text">
+        <h1>你好，我是黎世勇</h1>
+        <div class="subtitle">Infra Engineer &bull; AI Systems</div>
+        <p class="bio">
+          十余年Infra技术从业者，从硬件到系统软件，从互联网时代到AI时代。
+          当前在百度负责AI Infra层面的工作，追求软硬结合，infra与模型结合的系统优化，
+          极致AI时代的计算成本，为AI普惠贡献一些力量。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Open Source Projects -->
+  <section>
+    <h2 class="section-label">开源项目</h2>
+    <div class="project-list">
+      <a class="project-card" href="https://github.com/baidu/vLLM-Kunlun" target="_blank" rel="noopener">
+        <span class="name">vllm-kunlun</span>
+        <span class="url">github.com/baidu/vLLM-Kunlun</span>
+      </a>
+      <a class="project-card" href="https://github.com/baidu-baige/LoongForge" target="_blank" rel="noopener">
+        <span class="name">loongforge</span>
+        <span class="url">github.com/baidu-baige/LoongForge</span>
+      </a>
+      <a class="project-card" href="https://github.com/baidu-baige/LU-KV" target="_blank" rel="noopener">
+        <span class="name">LU-KV</span>
+        <span class="url">github.com/baidu-baige/LU-KV</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 3: Papers -->
+  <section>
+    <h2 class="section-label">参与论文</h2>
+    <div class="paper-list">
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2602.08585" target="_blank" rel="noopener">
+            Predicting Future Utility: Global Combinatorial Optimization for Task-Agnostic KV Cache Eviction
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-venue">ICML 2026</span>
+        </div>
+      </div>
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2112.12731" target="_blank" rel="noopener">
+            ERNIE 3.0 Titan: Exploring Larger-scale Knowledge Enhanced Pre-training for Language Understanding and Generation
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-venue">AAAI 2021</span>
+          <span class="paper-note">— 主要参与infra层面的支持工作</span>
+        </div>
+      </div>
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2411.01460" target="_blank" rel="noopener">
+            Mao: Machine Learning Approach for NUMA Optimization in Warehouse Scale Computers
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-note">— 利用机器学习优化大规模部署系统的NUMA感知调度策略</span>
+        </div>
+      </div>
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2502.13480" target="_blank" rel="noopener">
+            Astra: Efficient and Money-saving Automatic Parallel Strategies Search on Heterogeneous GPUs
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-note">— 自动并行策略</span>
+        </div>
+      </div>
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2507.06057" target="_blank" rel="noopener">
+            FEVO: Financial Knowledge Expansion and Reasoning Evolution for Large Language Models
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-note">— 利用强化学习训练的金融模型</span>
+        </div>
+      </div>
+
+      <div class="paper-item">
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2512.10576" target="_blank" rel="noopener">
+            ESS: An Offload-Centric Latent-Cache Management Architecture for DeepSeek-V3.2-Exp
+          </a>
+        </div>
+        <div class="paper-meta">
+          <span class="paper-note">— KV Cache offload</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4: Talks & Sharing -->
+  <section>
+    <h2 class="section-label">对外分享</h2>
+    <div class="talk-list">
+
+      <a class="talk-item" href="https://xie.infoq.cn/article/c7fef0903183e371c1b9a9d35" target="_blank" rel="noopener">
+        <span class="talk-index">01</span>
+        <span class="talk-title">Agent 时代下大模型推理系统的架构优化和工程实践</span>
+        <span class="talk-platform">InfoQ</span>
+      </a>
+
+      <a class="talk-item" href="https://zhuanlan.zhihu.com/p/2017315992833893086" target="_blank" rel="noopener">
+        <span class="talk-index">02</span>
+        <span class="talk-title">vLLM-Kunlun：高性能、易开发、全生态兼容的国产芯适配</span>
+        <span class="talk-platform">知乎</span>
+      </a>
+
+      <a class="talk-item" href="https://www.bilibili.com/video/BV1ywVnzUEbm/" target="_blank" rel="noopener">
+        <span class="talk-index">03</span>
+        <span class="talk-title">软硬协同优化，极致DeepSeek部署成本</span>
+        <span class="talk-platform">Bilibili</span>
+      </a>
+
+      <a class="talk-item" href="https://weixin.qq.com/sph/AKmXokBHNN" target="_blank" rel="noopener">
+        <span class="talk-index">04</span>
+        <span class="talk-title">百度百舸 · AI异构计算平台 加速自动驾驶模型迭代</span>
+        <span class="talk-platform">微信</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 &mdash; Built with &hearts; and plain HTML
+  </footer>
+
+</div>
+
+</body>
+</html>
